@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Login | PlantAI</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <!-- ================= LOGIN PAGE ================= -->
+
+    <div class="login-page">
+      <div class="login-container">
+        <!-- LOGO -->
+
+        <div class="auth-logo">🌱</div>
+
+        <h1>Welcome to PlantAI</h1>
+
+        <p class="login-subtitle">Choose how you want to continue</p>
+
+        <!-- LOGIN OPTIONS -->
+
+        <div class="login-options">
+          <!-- USER -->
+
+          <a href="/user-login" class="login-option user-option">
+            <div class="option-icon">👤</div>
+
+            <div class="option-content">
+              <h3>User Login</h3>
+
+              <p>Upload plant images and detect diseases using AI.</p>
+            </div>
+
+            <div class="arrow">→</div>
+          </a>
+
+          <!-- ADMIN -->
+
+          <a href="/admin-login" class="login-option admin-option">
+            <div class="option-icon">🛡️</div>
+
+            <div class="option-content">
+              <h3>Admin Login</h3>
+
+              <p>Manage users, diseases and prediction records.</p>
+            </div>
+
+            <div class="arrow">→</div>
+          </a>
+        </div>
+
+        <!-- BACK -->
+
+        <a href="/" class="back-home"> ← Back to Home </a>
+      </div>
+    </div>
+  </body>
+</html>

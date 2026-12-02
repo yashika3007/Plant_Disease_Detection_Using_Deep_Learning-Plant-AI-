@@ -1,0 +1,248 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3faf0">
+  <title>PlantAI | Plant Disease Detection</title>
+
+  <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo">🌱 Plant<span>AI</span></a>
+
+    <div class="nav-links">
+      <a href="/" class="nav-home">Home</a>
+      <a href="/about">About</a>
+      <a href="/#how-it-works">How It Works</a>
+      <a href="/#features">Features</a>
+      <a href="/login" class="login-btn">Login →</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <p class="tagline">🌿 AI POWERED PLANT HEALTH</p>
+
+      <h1>
+        Detect Plant Diseases
+        <span>With Deep Learning</span>
+      </h1>
+
+      <p class="hero-description">
+        Upload a picture of your plant leaf and our artificial
+        intelligence system will analyze it and identify possible
+        diseases within seconds.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="/login" class="primary-btn">🔍 Start Detection →</a>
+        <a href="/about" class="secondary-btn">Learn More ↗</a>
+      </div>
+
+      <div class="hero-trust">
+        <span>🌱</span>
+        <p>Smart plant care starts with early detection.</p>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+
+      <div class="floating-leaf leaf-one">🍃</div>
+      <div class="floating-leaf leaf-two">🌿</div>
+
+      <div class="floating-badge badge-analysis">
+        <span>🧠</span>
+        <div>
+          <strong>AI Analysis</strong>
+          <small>Deep learning</small>
+        </div>
+      </div>
+
+      <div class="floating-badge badge-detection">
+        <span>🔎</span>
+        <div>
+          <strong>Leaf Detection</strong>
+          <small>Image-based analysis</small>
+        </div>
+      </div>
+
+      <div class="leaf-card">
+        <div class="leaf-glow"></div>
+        <div class="leaf-icon">🌿</div>
+        <div class="ai-badge">✦ AI POWERED</div>
+
+        <div class="health-card">
+          <div class="health-leaf">🌱</div>
+          <div class="health-copy">
+            <strong>Plant Health Analysis</strong>
+            <p>Ready for your leaf image</p>
+          </div>
+          <div class="check">✓</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero-highlights">
+    <div class="highlight-item">
+      <span class="highlight-icon">⚡</span>
+      <div>
+        <strong>Quick Analysis</strong>
+        <small>Analyze a leaf image</small>
+      </div>
+    </div>
+
+    <div class="highlight-item">
+      <span class="highlight-icon">🧠</span>
+      <div>
+        <strong>Deep Learning</strong>
+        <small>AI-based image classification</small>
+      </div>
+    </div>
+
+    <div class="highlight-item">
+      <span class="highlight-icon">🌿</span>
+      <div>
+        <strong>Simple to Use</strong>
+        <small>Upload, analyze, review</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <h2>AI</h2>
+      <p>Deep Learning</p>
+    </div>
+    <div class="stat">
+      <h2>01</h2>
+      <p>Leaf Image Upload</p>
+    </div>
+    <div class="stat">
+      <h2>ML</h2>
+      <p>Image Analysis</p>
+    </div>
+    <div class="stat">
+      <h2>3</h2>
+      <p>Simple Steps</p>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="about-image">
+      <div class="big-leaf">🌱</div>
+    </div>
+
+    <div class="about-content">
+      <p class="section-label">ABOUT THE PROJECT</p>
+      <h2>Smart Technology for <span>Healthier Plants</span></h2>
+
+      <p>
+        PlantAI is a deep learning-based plant disease detection
+        system designed to identify diseases from plant leaf images.
+      </p>
+
+      <p>
+        The system analyzes an uploaded image and predicts the
+        most likely plant disease.
+      </p>
+
+      <a href="/about" class="primary-btn">Explore Project →</a>
+    </div>
+  </section>
+
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-heading">
+      <p class="section-label">SIMPLE PROCESS</p>
+      <h2>How It Works</h2>
+      <p>Detect plant diseases in three simple steps.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-number">01</div>
+        <div class="step-icon">📷</div>
+        <h3>Upload Image</h3>
+        <p>Upload a clear image of the affected plant leaf.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">02</div>
+        <div class="step-icon">🧠</div>
+        <h3>AI Analysis</h3>
+        <p>The deep learning model analyzes the uploaded image.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">03</div>
+        <div class="step-icon">🌿</div>
+        <h3>Get Result</h3>
+        <p>Review the predicted disease and confidence score.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="section-heading">
+      <p class="section-label">WHY PLANTAI</p>
+      <h2>Powerful Features</h2>
+      <p>Technology designed to make plant analysis easier.</p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>Deep Learning</h3>
+        <p>AI-based image classification for plant disease detection.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Fast Detection</h3>
+        <p>Analyze plant images and receive predictions quickly.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Confidence Score</h3>
+        <p>View the model's confidence in its prediction.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🌍</div>
+        <h3>Easy to Use</h3>
+        <p>A simple interface for uploading and analyzing leaf images.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div>
+      <p class="section-label">GROW HEALTHIER</p>
+      <h2>Ready to Check Your Plant?</h2>
+      <p>Upload your plant image and let AI analyze it.</p>
+    </div>
+    <a href="/login" class="cta-btn">Start Detection →</a>
+  </section>
+
+  <footer>
+    <div class="footer-logo">🌱 PlantAI</div>
+    <p>Plant Disease Detection Using Deep Learning</p>
+
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/login">Login</a>
+    </div>
+
+    <p class="copyright">© 2026 PlantAI | Academic Project</p>
+  </footer>
+</body>
+</html>

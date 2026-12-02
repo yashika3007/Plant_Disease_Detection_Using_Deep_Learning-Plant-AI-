@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Admin Login | PlantAI</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/admin_login.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="admin-login-page">
+      <div class="admin-login-card">
+        <!-- ADMIN ICON -->
+        <div class="admin-logo">🛡️</div>
+
+        <h1>Admin Login</h1>
+
+        <p class="admin-subtitle">Login to access the PlantAI Admin Panel</p>
+        
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="error-message">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+        <form action="/admin-login" method="POST">
+          <!-- EMAIL -->
+          <div class="admin-field">
+            <label for="admin-email">Admin Email</label>
+
+            <input
+              type="email"
+              id="admin-email"
+              name="email"
+              placeholder="Enter admin email"
+              required
+            />
+          </div>
+
+          <!-- PASSWORD -->
+          <div class="admin-field">
+            <label for="admin-password">Password</label>
+
+            <div class="admin-password">
+              <input
+                type="password"
+                id="admin-password"
+                name="password"
+                placeholder="Enter password"
+                required
+              />
+
+              <button
+                type="button"
+                class="admin-eye"
+                onclick="togglePassword('admin-password', this)"
+              >
+                👁
+              </button>
+            </div>
+          </div>
+
+          <!-- LOGIN BUTTON -->
+          <button type="submit" class="admin-login-btn">
+            Login as Admin <span>→</span>
+          </button>
+        </form>
+
+        <a href="/login" class="admin-back"> ← Back to Login </a>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>

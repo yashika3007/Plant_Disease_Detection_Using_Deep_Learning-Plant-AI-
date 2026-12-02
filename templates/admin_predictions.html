@@ -1,0 +1,102 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediction History | PlantAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    .prediction-page {
+      padding: 32px;
+      max-width: 1400px;
+      margin: auto;
+    }
+    .prediction-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 24px 0;
+    }
+    .prediction-count {
+      color: #52705a;
+    }
+    .prediction-table {
+      width: 100%;
+      overflow-x: auto;
+      background: white;
+      border: 1px solid #dfe9df;
+      border-radius: 14px;
+    }
+    .prediction-row,
+    .prediction-header {
+      display: grid;
+      grid-template-columns: 70px 1.2fr 1.5fr 1fr 1.2fr;
+      gap: 14px;
+      align-items: center;
+      min-width: 780px;
+      padding: 16px 20px;
+    }
+    .prediction-header {
+      background: #edf6ec;
+      color: #214b2a;
+      font-weight: 700;
+    }
+    .prediction-row {
+      border-top: 1px solid #edf1ed;
+      color: #425247;
+    }
+    .back-dashboard {
+      color: #287a3c;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    @media (max-width: 600px) {
+      .prediction-page { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="prediction-page">
+    <p class="dashboard-label">ADMIN PANEL</p>
+    <h1>Prediction History</h1>
+    <p>View all recorded plant disease predictions.</p>
+
+    <div class="prediction-toolbar">
+      <span class="prediction-count">
+        Total records: {{ predictions|length }}
+      </span>
+      <a class="back-dashboard"
+         href="{{ url_for('admin_dashboard') }}">
+        ← Back to Dashboard
+      </a>
+    </div>
+
+    <div class="prediction-table">
+      <div class="prediction-header">
+        <span>ID</span>
+        <span>User</span>
+        <span>Disease</span>
+        <span>Confidence</span>
+        <span>Date</span>
+      </div>
+
+      {% for prediction in predictions %}
+      <div class="prediction-row">
+        <span>{{ prediction["id"] }}</span>
+        <span>{{ prediction["user_name"] or "Unknown User" }}</span>
+        <span>{{ prediction["predicted_disease"] }}</span>
+        <span>{{ "%.2f"|format(prediction["confidence"]|float) }}%</span>
+        <span>{{ prediction["created_at"] or "N/A" }}</span>
+      </div>
+      {% else %}
+      <div style="padding: 28px; text-align: center;">
+        No predictions found.
+      </div>
+      {% endfor %}
+    </div>
+  </main>
+</body>
+</html>

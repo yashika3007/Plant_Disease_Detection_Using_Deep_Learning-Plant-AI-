@@ -1,0 +1,240 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Manage Users | PlantAI</title>
+
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}"
+  >
+
+  <style>
+    .users-page {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 32px;
+    }
+
+    .users-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .users-back {
+      display: inline-block;
+      color: #245b2d;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 16px;
+      border: 1px solid #dfe9df;
+      border-radius: 9px;
+      background: white;
+    }
+
+    .users-back:hover {
+      background: #edf6ec;
+    }
+
+    .users-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 24px 0 16px;
+    }
+
+    .users-search {
+      flex: 1;
+      min-width: 220px;
+      max-width: 480px;
+      padding: 13px 16px;
+      border: 1px solid #d7e5d6;
+      border-radius: 10px;
+      background: white;
+      font-size: 14px;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .users-search:focus {
+      border-color: #4b8a50;
+      box-shadow: 0 0 0 3px rgba(75, 138, 80, 0.12);
+    }
+
+    .users-count {
+      color: #56715b;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .users-table {
+      width: 100%;
+      overflow-x: auto;
+      background: white;
+      border: 1px solid #dfe9df;
+      border-radius: 14px;
+    }
+
+    .users-table .table-header,
+    .users-table .user-row {
+      display: grid;
+      grid-template-columns: 0.5fr 1.2fr 2fr 0.8fr;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 20px;
+      min-width: 680px;
+      box-sizing: border-box;
+    }
+
+    .users-table .table-header {
+      background: #edf6ec;
+      color: #214b2a;
+      font-weight: 700;
+      border-bottom: 1px solid #dfe9df;
+    }
+
+    .users-table .user-row {
+      color: #425247;
+      border-bottom: 1px solid #edf1ed;
+    }
+
+    .users-table .user-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .users-table .user-row:hover {
+      background: #f7fbf6;
+    }
+
+    .user-row[hidden],
+    #noUsersFound[hidden] {
+      display: none !important;
+    }
+
+    #noUsersFound {
+      padding: 28px 20px;
+      text-align: center;
+      color: #718174;
+    }
+
+    @media (max-width: 600px) {
+      .users-page {
+        padding: 18px;
+      }
+
+      .users-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .users-search {
+        max-width: none;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="users-page">
+
+    <header class="users-header">
+      <div>
+        <p class="dashboard-label">ADMIN PANEL</p>
+        <h1>Manage Users</h1>
+        <p>View and search registered PlantAI users.</p>
+      </div>
+
+      <a class="users-back"
+         href="{{ url_for('admin_dashboard') }}">
+        ← Back to Dashboard
+      </a>
+    </header>
+
+    <div class="users-toolbar">
+      <input
+        type="search"
+        id="userSearch"
+        class="users-search"
+        placeholder="🔍 Search by name, email, ID or role..."
+        aria-label="Search registered users"
+      >
+
+      <span class="users-count" id="userCount"
+            aria-live="polite">
+        Total users: {{ users|length }}
+      </span>
+    </div>
+
+    <div class="users-table">
+      <div class="table-header">
+        <span>ID</span>
+        <span>Name</span>
+        <span>Email</span>
+        <span>Role</span>
+      </div>
+
+      {% for user in users %}
+        <div class="user-row">
+          <span>{{ user["id"] }}</span>
+          <span>{{ user["name"] }}</span>
+          <span>{{ user["email"] }}</span>
+          <span>{{ user["role"] }}</span>
+        </div>
+      {% else %}
+        <div id="noUsersFound" style="display:block;">
+          No registered users found.
+        </div>
+      {% endfor %}
+
+      <div id="noSearchResults" hidden>
+        No matching users found. Try another search.
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const searchInput = document.getElementById("userSearch");
+      const rows = Array.from(
+        document.querySelectorAll(".user-row")
+      );
+      const countLabel = document.getElementById("userCount");
+      const noResults = document.getElementById("noSearchResults");
+
+      function filterUsers() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        rows.forEach(function (row) {
+          const matches = row.textContent.toLowerCase().includes(query);
+          row.hidden = !matches;
+
+          if (matches) {
+            visibleCount++;
+          }
+        });
+
+        countLabel.textContent =
+          "Showing " + visibleCount + " of " + rows.length + " users";
+
+        noResults.hidden =
+          visibleCount !== 0 || rows.length === 0;
+      }
+
+      searchInput.addEventListener("input", filterUsers);
+      filterUsers();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>User Login | PlantAI</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/user_login.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="user-login-page">
+      <div class="user-login-card">
+        <div class="user-logo">🌱</div>
+
+        <h1>Welcome Back</h1>
+
+        <p class="user-subtitle">Login to continue using PlantAI</p>
+
+        <form action="/user-login" method="POST">
+          <div class="user-field">
+            <label for="email">Email Address</label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <div class="user-field">
+            <label for="password">Password</label>
+
+            <div class="user-password">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+              />
+
+              <button
+                type="button"
+                class="user-eye"
+                onclick="togglePassword('password', this)"
+              >
+                👁
+              </button>
+            </div>
+          </div>
+
+          <div class="login-options-row">
+            <label class="remember">
+              <input type="checkbox" name="remember" />
+              <span>Remember me</span>
+            </label>
+
+            <a href="/forgot-password" class="forgot">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="user-login-btn">
+            Login <span>→</span>
+          </button>
+        </form>
+
+        <p class="signup-text">
+          Don't have an account?
+          <a href="/signup">Create Account</a>
+        </p>
+
+        <a href="/" class="back-home"> ← Back to Home </a>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>

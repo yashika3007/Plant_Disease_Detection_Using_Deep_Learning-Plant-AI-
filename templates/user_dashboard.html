@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>User Dashboard | PlantAI</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <!-- <script>
+      window.addEventListener("pageshow", function () {
+        fetch("{{ url_for('check_session') }}", {
+          method: "GET",
+          cache: "no-store",
+          credentials: "same-origin",
+        })
+          .then(function (response) {
+            if (!response.ok) {
+              window.location.replace("{{ url_for('user_login') }}");
+            }
+          })
+          .catch(function () {
+            window.location.replace("{{ url_for('user_login') }}");
+          });
+      });
+    </script> -->
+  </head>
+
+  <body>
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+      <div class="dashboard-logo">🌱 Plant<span>AI</span></div>
+
+      <!-- USER PROFILE -->
+      <div class="user-profile">
+        <div class="profile-icon">👤</div>
+
+        <div>
+          <h4>{{ session.get("user_name", "User") }}</h4>
+          <p>Plant Health Explorer</p>
+        </div>
+      </div>
+
+      <!-- SIDEBAR NAVIGATION -->
+      <nav class="sidebar-nav">
+        <a href="/user-dashboard" class="active">
+          🏠
+          <span>Dashboard</span>
+        </a>
+
+        <a href="#detect">
+          🔍
+          <span>Detect Disease</span>
+        </a>
+
+        <a href="#history">
+          📋
+          <span>Prediction History</span>
+        </a>
+
+        <a href="#profile">
+          👤
+          <span>My Profile</span>
+        </a>
+        <a href="/change-password">
+          🔐
+          <span>Change Password</span>
+        </a>
+      </nav>
+
+      <!-- SIDEBAR BOTTOM -->
+      <div class="sidebar-bottom">
+        <a href="{{ url_for('user_dashboard') }}"> 🌐 Home </a>
+
+        <a href="/logout">
+          🚪
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="dashboard-main">
+      <!-- TOP BAR -->
+
+      <header class="dashboard-header">
+        <div>
+          <p class="dashboard-label">USER DASHBOARD</p>
+
+          <h1>Welcome Back, {{ session.get("user_name", "User") }}! 🌿</h1>
+        </div>
+
+        <!-- HEADER USER -->
+        <div class="header-user">
+          <div class="header-avatar">👤</div>
+
+          <div>
+            <strong>{{ session.get("user_name", "User") }}</strong>
+            <small>PlantAI Member</small>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================= WELCOME CARD ================= -->
+
+      <section class="welcome-card">
+        <div>
+          <p>PLANT HEALTH ASSISTANT</p>
+
+          <h2>Check Your Plant Health</h2>
+
+          <span>
+            Upload a clear image of a plant leaf and let our AI analyze it.
+          </span>
+        </div>
+
+        <div class="welcome-icon">🌱</div>
+      </section>
+
+      <!-- ================= STAT CARDS ================= -->
+
+      <section class="dashboard-stats">
+        <div class="dashboard-stat">
+          <div class="stat-icon">🔍</div>
+
+          <div>
+            <h3>{{ total_predictions }}</h3>
+            <p>Total Predictions</p>
+          </div>
+        </div>
+
+        <div class="dashboard-stat">
+          <div class="stat-icon">🌿</div>
+
+          <div>
+            <h3>{{ healthy_count }}</h3>
+            <p>Healthy Plants</p>
+          </div>
+        </div>
+
+        <div class="dashboard-stat">
+          <div class="stat-icon">🦠</div>
+
+          <div>
+            <h3>{{ disease_count }}</h3>
+            <p>Diseases Detected</p>
+          </div>
+        </div>
+
+        <div class="dashboard-stat">
+          <div class="stat-icon">📊</div>
+
+          <div>
+            <h3>{{ "%.2f"|format(last_confidence) ~ "%" if last_confidence is not none else "--" }}</h3>
+            <p>Last Confidence</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DETECTION SECTION ================= -->
+
+      <section class="detection-section" id="detect">
+        <div class="section-heading-left">
+          <p class="section-label">AI DETECTION</p>
+
+          <h2>Detect Plant Disease</h2>
+
+          <p>Upload an image of a plant leaf to identify possible diseases.</p>
+        </div>
+
+        <!-- UPLOAD BOX -->
+
+        <div class="upload-card">
+          <div class="upload-icon">📷</div>
+
+          <h3>Upload Plant Image</h3>
+
+         
+<div class="plant-drop-zone" id="plantDropZone">
+    <p>🌿 Drag &amp; drop your image here</p>
+    <p class="drop-hint">or choose a file from your device</p>
+
+    <form action="/predict" method="POST"
+          enctype="multipart/form-data" id="plantUploadForm">
+
+        <input
+            type="file"
+            id="plantImage"
+            name="leaf_image"
+            accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+            hidden
+            required
+        />
+
+        <label for="plantImage" class="choose-file">
+            🌱 Choose Leaf Image
+        </label>
+
+        <div id="image-preview-container"
+             class="image-preview-container" hidden>
+
+            <img id="image-preview"
+                 src=""
+                 alt="Selected plant leaf preview" />
+
+            <button type="button"
+                    id="remove-image"
+                    class="remove-image">
+                ✕ Remove Image
+            </button>
+        </div>
+
+        <p id="file-name" class="file-name" aria-live="polite">
+            No image selected
+        </p>
+
+        <button type="submit" class="detect-btn">
+            🔍 Analyze Plant
+        </button>
+
+        <a href="/user-dashboard" class="auth-btn">
+            Continue to Dashboard →
+        </a>
+    </form>
+
+    <small>Supported formats: JPG, JPEG, PNG</small>
+</div>
+
+<script>
+(() => {
+    const input = document.getElementById("plantImage");
+    const form = document.getElementById("plantUploadForm");
+    const dropZone = document.getElementById("plantDropZone");
+    const previewContainer =
+        document.getElementById("image-preview-container");
+    const preview = document.getElementById("image-preview");
+    const fileName = document.getElementById("file-name");
+    const removeButton = document.getElementById("remove-image");
+
+    if (!input || !form || !dropZone || !preview ||
+        !previewContainer || !fileName || !removeButton) {
+        return;
+    }
+
+    let previewUrl = null;
+
+    function clearPreview() {
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+
+        preview.removeAttribute("src");
+        previewContainer.hidden = true;
+    }
+
+    function showFile(file) {
+        clearPreview();
+
+        if (!file) {
+            fileName.textContent = "No image selected";
+            return;
+        }
+
+        const validTypes = ["image/jpeg", "image/png"];
+
+        if (!validTypes.includes(file.type)) {
+            input.value = "";
+            fileName.textContent =
+                "Invalid file. Please select a JPG or PNG image.";
+            return;
+        }
+
+        if (file.size === 0) {
+            input.value = "";
+            fileName.textContent = "The selected file is empty.";
+            return;
+        }
+
+        previewUrl = URL.createObjectURL(file);
+        preview.src = previewUrl;
+        previewContainer.hidden = false;
+        fileName.textContent = "Selected: " + file.name;
+    }
+
+    input.addEventListener("change", () => {
+        showFile(input.files[0]);
+    });
+
+    removeButton.addEventListener("click", () => {
+        input.value = "";
+        clearPreview();
+        fileName.textContent = "No image selected";
+    });
+
+    form.addEventListener("submit", (event) => {
+        if (!input.files.length) {
+            event.preventDefault();
+            fileName.textContent =
+                "Please choose a leaf image first.";
+        }
+    });
+
+    ["dragenter", "dragover"].forEach((eventName) => {
+        dropZone.addEventListener(eventName, (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            dropZone.classList.add("drag-active");
+        });
+    });
+
+    ["dragleave", "drop"].forEach((eventName) => {
+        dropZone.addEventListener(eventName, (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            dropZone.classList.remove("drag-active");
+        });
+    });
+
+    dropZone.addEventListener("drop", (event) => {
+        const files = event.dataTransfer.files;
+        if (!files.length) return;
+
+        const file = files[0];
+
+        try {
+            const transfer = new DataTransfer();
+            transfer.items.add(file);
+            input.files = transfer.files;
+            showFile(file);
+        } catch (error) {
+            input.value = "";
+            clearPreview();
+            fileName.textContent =
+                "Please use Choose Leaf Image to select your file.";
+        }
+    });
+})();
+</script>
+
+
+      <!-- ================= RECENT PREDICTIONS ================= -->
+
+<section class="history-section" id="history">
+    <div class="section-heading-left">
+        <p class="section-label">HISTORY</p>
+        <h2>Recent Predictions</h2>
+    </div>
+
+    {% if history %}
+        <div class="history-list">
+            {% for item in history %}
+                <div class="history-card">
+
+                    <img
+                        class="history-thumbnail"
+                        src="{{ url_for('static', filename=item['image_path'].replace('\\', '/').replace('static/', '', 1)) }}"
+                        alt="Uploaded plant leaf"
+                        loading="lazy"
+                    >
+
+                    <h3>{{ item["predicted_disease"] }}</h3>
+
+                    <p>
+                        Confidence:
+                        {{ "%.2f"|format(item["confidence"]) }}%
+                    </p>
+                    <p class="history-date">
+                       Date & Time:
+                        {{ item["created_at"] if item["created_at"] else "Not available" }}
+                    </p>
+
+                    <p class="history-filename">
+                        Image:
+                        {{ item["image_path"].split("/")[-1].split("\\")[-1] }}
+                    </p>
+
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-history">
+            <div>📋</div>
+            <h3>No Predictions Yet</h3>
+            <p>Your plant disease detection history will appear here.</p>
+        </div>
+    {% endif %}
+</section>
+
+      
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+      const imageInput = document.getElementById("plantImage");
+      const fileName = document.getElementById("file-name");
+
+      imageInput.addEventListener("change", function () {
+        if (this.files.length > 0) {
+          fileName.textContent = this.files[0].name;
+        } else {
+          fileName.textContent = "No image selected";
+        }
+      });
+    </script>
+  </body>
+</html>

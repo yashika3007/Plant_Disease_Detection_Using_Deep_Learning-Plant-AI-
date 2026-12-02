@@ -1,0 +1,32 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disease Classes | PlantAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="dashboard-main" style="margin-left:0; padding:32px;">
+    <p class="dashboard-label">ADMIN PANEL</p>
+    <h1>Disease Classes</h1>
+    <p>Classes supported by the trained PlantAI model</p>
+    <p><a href="{{ url_for('admin_dashboard') }}">← Back to Dashboard</a></p>
+
+    <div class="admin-table">
+      <div class="table-header">
+        <span>#</span><span>Disease / Class</span>
+      </div>
+      {% for disease in diseases %}
+      <div class="table-row" style="grid-template-columns:80px 1fr;">
+        <span>{{ loop.index }}</span>
+        <span>{{ disease }}</span>
+      </div>
+      {% else %}
+      <div class="empty-table"><p>No disease classes found.</p></div>
+      {% endfor %}
+    </div>
+  </main>
+</body>
+</html>
