@@ -1,2 +1,169 @@
-# Plant_Disease_Detection_Using_Deep_Learning-Plant-AI-
-A deep learning-based web application that detects plant diseases from leaf images using MobileNetV2. Built with Python and Flask, the system provides disease predictions through an easy-to-use interface.
+# 🌿 PlantAI – Plant Disease Detection Using Deep Learning
+
+## 📌 Project Overview
+
+PlantAI is a deep learning-based web application designed to detect plant diseases from leaf images. It uses the MobileNetV2 architecture to classify plant leaf images and predict possible diseases.
+
+The application provides an easy-to-use interface where users can upload leaf images and receive disease predictions.
+
+## 🎯 Objectives
+
+- Detect plant diseases using deep learning.
+- Help identify plant diseases at an early stage.
+- Provide an easy-to-use web interface for farmers and users.
+- Maintain prediction history for registered users.
+
+## ✨ Key Features
+
+- User Registration and Login
+- Admin Login and Dashboard
+- Plant Leaf Image Upload
+- Deep Learning-Based Disease Prediction
+- MobileNetV2 Model Integration
+- Prediction History
+- Disease Classification Results
+- Admin User Management
+- Responsive Web Interface
+
+## 🛠️ Technologies Used
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Deep Learning | TensorFlow, Keras |
+| Model Architecture | MobileNetV2 |
+| Backend | Flask |
+| Database | SQLite |
+| Frontend | HTML, CSS, JavaScript |
+| Dataset | PlantVillage |
+
+## 🧠 Model Performance
+
+The MobileNetV2 model was evaluated on a validation dataset containing 10,861 images across 38 classes.
+
+| Evaluation Metric | Score |
+|---|---:|
+| Validation Accuracy | 94.43% |
+| Weighted Precision | 94.62% |
+| Weighted Recall | 94.43% |
+| Weighted F1-Score | 94.35% |
+
+**Note:** These are validation results, not independent test-set results. Further testing on real-world field images is required.
+
+## 📂 Project Structure
+
+```text
+Plant-Disease-Detection/
+│
+├── model/
+│   ├── plant_disease_model_mobilenet.keras
+│   └── class_names_mobilenet.json
+│
+├── results/
+│   ├── accuracy_graph.png
+│   ├── loss_graph.png
+│   ├── confusion_matrix.png
+│   └── classification_report.txt
+│
+├── static/
+├── templates/
+│
+├── app.py
+├── init_db.py
+├── create_admin.py
+├── train_model.py
+├── train_model_improved.py
+├── evaluate_model.py
+├── requirements.txt
+└── README.md
+```
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/yashika3007/Plant_Disease_Detection_Using_Deep_Learning-Plant-AI-.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd Plant_Disease_Detection_Using_Deep_Learning-Plant-AI-
+```
+
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Activate Virtual Environment
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 5. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Initialize Database
+
+```bash
+python init_db.py
+```
+
+### 7. Run the Application
+
+```bash
+python app.py
+```
+
+Open the application in your browser at:
+
+```text
+http://127.0.0.1:5000/
+```
+
+## 🔄 How It Works
+
+1. User opens the PlantAI web application.
+2. User uploads a plant leaf image.
+3. The image is processed and resized for model input.
+4. The MobileNetV2 model analyzes the image.
+5. The model predicts the plant disease class.
+6. The prediction result is displayed to the user.
+7. Prediction history can be maintained for logged-in users.
+
+## 📊 Project Results
+
+The project includes model evaluation outputs such as:
+
+- Accuracy Graph
+- Loss Graph
+- Confusion Matrix
+- Classification Report
+- Model Metrics
+
+## 🚀 Future Improvements
+
+- Test the model using real-world field images.
+- Improve prediction accuracy across different environmental conditions.
+- Add more plant disease categories.
+- Deploy the application on a cloud platform.
+- Improve the user experience and accessibility.
+
+## 👩‍💻 Developer
+
+**Yashika Jha**
+
+GitHub: https://github.com/yashika3007
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star!
