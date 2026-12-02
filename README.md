@@ -161,6 +161,7 @@ The project includes model evaluation outputs such as:
 ## 👩‍💻 Developer
 
 **Yashika Jha**
+**Anuj Sharma**
 
 GitHub: https://github.com/yashika3007
 
