@@ -2,9 +2,13 @@
 
 ## 📌 Project Overview
 
-PlantAI is a deep learning-based web application designed to detect plant diseases from leaf images. It uses the MobileNetV2 architecture to classify plant leaf images and predict possible diseases.
+PlantAI is a Deep Learning-based web application developed to identify plant diseases through leaf image analysis. The system uses the MobileNetV2 Convolutional Neural Network (CNN) architecture to classify plant leaf images into different disease categories and generate predictions.
 
-The application provides an easy-to-use interface where users can upload leaf images and receive disease predictions.
+The website provides a user-friendly interface where users can upload plant leaf images and receive disease predictions. It also includes user authentication, prediction history, and an admin dashboard for managing users and monitoring system activities.
+
+The primary goal of PlantAI is to make plant disease identification more accessible through deep learning technology and support early identification of potential plant health issues.
+
+The model was evaluated on the PlantVillage validation dataset containing 10,861 images across 38 classes, achieving 94.43% validation accuracy.
 
 ## 🖥️ Application Homepage
 
