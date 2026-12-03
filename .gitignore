@@ -42,3 +42,12 @@ dist/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Old backup files
+evaluate_model_backup.py
+templates/index_backup.html
+
+# Old model files
+model/class_names.json
+model/plant_disease_model.h5
+model/plant_disease_model.keras
