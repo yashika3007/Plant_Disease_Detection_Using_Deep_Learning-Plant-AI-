@@ -9,7 +9,7 @@ The application provides an easy-to-use interface where users can upload leaf im
 ## 🖥️ Application Homepage
 
 <p align="center">
-  <img src="screenshots/homepage.png" width="850" alt="PlantAI Homepage">
+  <img src="screenshots/Homepage.png" width="850" alt="PlantAI Homepage">
 </p>
 
 ## 🎯 Objectives
