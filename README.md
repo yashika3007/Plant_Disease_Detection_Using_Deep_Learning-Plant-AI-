@@ -6,6 +6,12 @@ PlantAI is a deep learning-based web application designed to detect plant diseas
 
 The application provides an easy-to-use interface where users can upload leaf images and receive disease predictions.
 
+## 🖥️ Application Homepage
+
+<p align="center">
+  <img src="screenshots/homepage.png" width="850" alt="PlantAI Homepage">
+</p>
+
 ## 🎯 Objectives
 
 - Detect plant diseases using deep learning.
